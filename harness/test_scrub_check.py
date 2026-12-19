@@ -61,7 +61,7 @@ class TokenHitsTests(unittest.TestCase):
         self.assertEqual(scrub_check.token_hits(key, False, False), 1)
 
     def test_exempt_google_keys_do_not_count(self):
-        redacted = "AI" + "za" + "SyREDACTED" + "X" * 24
+        redacted = "AI" + "za" + "SyREDACTED" + "X" * 25
         self.assertEqual(scrub_check.token_hits(redacted, False, False), 0)
         whatsapp = "AI" + "za" + "SyDR5yfaG7OG8sMTUj8kfQEb8T9pN8BM6Lk"
         self.assertEqual(scrub_check.token_hits(whatsapp, False, False), 0)
